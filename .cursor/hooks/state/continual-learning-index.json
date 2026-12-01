@@ -1,18 +1,13 @@
 {
 	"transcripts": {
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/05f0ea3e-6416-4110-9134-272b0f4644ca/05f0ea3e-6416-4110-9134-272b0f4644ca.jsonl": 1773673293,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/0ddfc850-087c-4222-a093-fc7e581ca645/0ddfc850-087c-4222-a093-fc7e581ca645.jsonl": 1789515160,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/0ddfc850-087c-4222-a093-fc7e581ca645/subagents/8597cb95-5e6c-4aa1-ae77-74a17fbe7da1.jsonl": 1789515187,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/2b45cdcf-6b04-4527-82a4-9c0a84cee34a/2b45cdcf-6b04-4527-82a4-9c0a84cee34a.jsonl": 1789442694,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/321f60ac-2236-4309-a8b1-338a8c17ca44/321f60ac-2236-4309-a8b1-338a8c17ca44.jsonl": 1773330336,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/507d8f8a-93e8-4f46-ae69-c1c141d6a3c9/507d8f8a-93e8-4f46-ae69-c1c141d6a3c9.jsonl": 1772424500,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/649c4185-4a80-48e7-aa48-3c1f8d9ed69e/649c4185-4a80-48e7-aa48-3c1f8d9ed69e.jsonl": 1789433644,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/649c4185-4a80-48e7-aa48-3c1f8d9ed69e/subagents/68bc8ae8-6b4d-4e75-9c9e-acab9651acba.jsonl": 1789433624,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/8446e900-94fe-4e4a-88ab-e21c435c12f7/8446e900-94fe-4e4a-88ab-e21c435c12f7.jsonl": 1774576172,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/8446e900-94fe-4e4a-88ab-e21c435c12f7/subagents/f33c7776-8198-4083-95ec-f28d58765308.jsonl": 1774556468,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/8cc58848-b2e4-4f50-9724-4dd04b829e4d/8cc58848-b2e4-4f50-9724-4dd04b829e4d.jsonl": 1773669791,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/d1089c68-0e85-4ad4-88d5-eade828c0e57/d1089c68-0e85-4ad4-88d5-eade828c0e57.jsonl": 1789356069,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/ecc03fff-541f-499a-9097-31f0052f99f0/ecc03fff-541f-499a-9097-31f0052f99f0.jsonl": 1774548897,
-		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/ff819b9f-7dd6-45cb-ac46-9990f9670fea/ff819b9f-7dd6-45cb-ac46-9990f9670fea.jsonl": 1789435524
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/0745cb7f-2f81-4e0f-b57c-47ce5bcf56b7/0745cb7f-2f81-4e0f-b57c-47ce5bcf56b7.jsonl": 1796137985,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/0745cb7f-2f81-4e0f-b57c-47ce5bcf56b7/subagents/8f49c5ae-3a95-41b1-99f0-b15a39222448.jsonl": 1796137991,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/0e5ba6dc-f454-4c0a-b174-60ecb787540d/0e5ba6dc-f454-4c0a-b174-60ecb787540d.jsonl": 1786373767,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/1b6f6007-8961-4bbd-9acf-002e68142492/1b6f6007-8961-4bbd-9acf-002e68142492.jsonl": 1792849456,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/28be42dc-ff7b-4bd6-9266-f961c0cb10f4/28be42dc-ff7b-4bd6-9266-f961c0cb10f4.jsonl": 1785605906,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/28be42dc-ff7b-4bd6-9266-f961c0cb10f4/subagents/adcdfad7-0b9a-4211-9b10-6ddeb24b2093.jsonl": 1785548594,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/49af6e63-90c3-4abc-a3c8-6d424eaeb128/49af6e63-90c3-4abc-a3c8-6d424eaeb128.jsonl": 1787934266,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/7d0e1801-a1ce-4a7d-b86e-99f310257713/7d0e1801-a1ce-4a7d-b86e-99f310257713.jsonl": 1785686114,
+		"/Users/kfls271/.cursor/projects/Users-kfls271-WebDev-common/agent-transcripts/7d0e1801-a1ce-4a7d-b86e-99f310257713/subagents/fdcd4055-93bf-41e5-b9fa-ed6c4d4b346a.jsonl": 1785685794
 	}
 }
