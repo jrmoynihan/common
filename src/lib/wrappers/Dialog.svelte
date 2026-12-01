@@ -78,7 +78,7 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 	use:dialog_action
 	{...attributes}
 	class={[
-		'dialog',
+		'common-dialog',
 		{
 			'scale-in': scale === 'in' || scale === 'both',
 			'scale-out': scale === 'out' || scale === 'both',
@@ -119,7 +119,7 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 		:global(html:has(dialog[open][data-mode='full'])) {
 			overflow: hidden; /* prevent body from scrolling */
 		}
-		.dialog {
+		.common-dialog {
 			/* May need to modify the `overflow` property to allow tooltips to escape the edges. */
 			display: grid;
 			scrollbar-width: thin;
@@ -128,6 +128,7 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 			background: var(--dialog-background, var(--background, inherit));
 			color: var(--dialog-color, var(--color, inherit));
 			font-size: initial;
+			height: fit-content;
 			width: var(--dialog-width, max-content);
 			border: var(--dialog-border, initial);
 			place-self: var(--dialog-place-self, center);
@@ -327,7 +328,7 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 		}
 
 		@media (prefers-color-scheme: dark) {
-			.dialog {
+			.common-dialog {
 				background: var(
 					--dark-dialog-background,
 					var(--dialog-background, var(--dark-background, var(--background, inherit)))
