@@ -136,16 +136,21 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 			max-block-size: var(--dialog-max-block-size, min(80dvb, 100%));
 			max-inline-size: var(--dialog-max-inline-size, min(90vw, 70ch));
 			overflow: var(--dialog-overflow, hidden);
-			animation-timing-function: var(--ease-squish-3);
+			animation-timing-function: var(--ease-squish-3, cubic-bezier(0.5, -0.5, 0.1, 1.5));
 			animation-duration: var(--duration, 0.5s);
+			/* Local stand-ins for Open Props tokens. Inherited tokens still win. */
+			--_dialog-duration: var(--duration, 0.5s);
+			--_dialog-ease: var(--ease-3, cubic-bezier(0.25, 0, 0.3, 1));
 			margin: auto; /* centers the dialog for bad browser user-agent stylesheets that default to top-left */
 			padding: 0;
 			position: fixed;
 			inset: 0;
+			translate: none; /* explicitly set to none to prevent utility classes in lower layers from overriding/competing with it.
+			Users can still override this with utility classes if they want to. */
 
 			@media (prefers-reduced-motion: no-preference) {
 				transition-duration: var(--duration, 0.5s);
-				transition-timing-function: var(--ease-3);
+				transition-timing-function: var(--ease-3, cubic-bezier(0.25, 0, 0.3, 1));
 				transition-property: opacity, display, overlay, left, right, top, bottom, width, height;
 				transition-behavior: allow-discrete;
 			}
@@ -165,7 +170,41 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 				opacity: 0;
 			}
 			&.scale-out {
-				animation: var(--animation-scale-down) forwards; /* The 'out' transition */
+				animation: var(
+						--animation-scale-down,
+						dialog-scale-down var(--_dialog-duration) var(--_dialog-ease)
+					)
+					forwards;
+			}
+
+			/* `slide-out-to-*` names the edge the dialog leaves toward. */
+			&.slide-out-to-left {
+				animation: var(
+						--animation-slide-out-left,
+						dialog-slide-out-left var(--_dialog-duration) var(--_dialog-ease)
+					)
+					forwards;
+			}
+			&.slide-out-to-right {
+				animation: var(
+						--animation-slide-out-right,
+						dialog-slide-out-right var(--_dialog-duration) var(--_dialog-ease)
+					)
+					forwards;
+			}
+			&.slide-out-to-top {
+				animation: var(
+						--animation-slide-out-up,
+						dialog-slide-out-up var(--_dialog-duration) var(--_dialog-ease)
+					)
+					forwards;
+			}
+			&.slide-out-to-bottom {
+				animation: var(
+						--animation-slide-out-down,
+						dialog-slide-out-down var(--_dialog-duration) var(--_dialog-ease)
+					)
+					forwards;
 			}
 
 			/** Full-screen mode */
@@ -178,8 +217,12 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 					margin-block-end: 0;
 					border-end-end-radius: 0;
 					border-end-start-radius: 0;
-					/* Mobile 'out' transition */
-					animation: var(--animation-slide-out-down) forwards;
+					/* Small screens always close downward, regardless of slide_out_to. */
+					animation: var(
+							--animation-slide-out-down,
+							dialog-slide-out-down var(--_dialog-duration) var(--_dialog-ease)
+						)
+						forwards;
 				}
 			}
 
@@ -195,8 +238,35 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 			&[open] {
 				display: grid;
 				pointer-events: initial;
+				/* `slide-in-from-*` names the edge the dialog enters from.
+				   Open Props names the travel direction, so "from the left" is slide-in-right. */
+				&.slide-in-from-left {
+					animation: var(
+							--animation-slide-in-right,
+							dialog-slide-in-right var(--_dialog-duration) var(--_dialog-ease)
+						)
+						forwards;
+				}
+				&.slide-in-from-right {
+					animation: var(
+							--animation-slide-in-left,
+							dialog-slide-in-left var(--_dialog-duration) var(--_dialog-ease)
+						)
+						forwards;
+				}
+				&.slide-in-from-top {
+					animation: var(
+							--animation-slide-in-down,
+							dialog-slide-in-down var(--_dialog-duration) var(--_dialog-ease)
+						)
+						forwards;
+				}
 				&.slide-in-from-bottom {
-					animation: var(--animation-slide-in-up) forwards; /* The 'in' transition */
+					animation: var(
+							--animation-slide-in-up,
+							dialog-slide-in-up var(--_dialog-duration) var(--_dialog-ease)
+						)
+						forwards;
 				}
 			}
 			/* &.scale{
@@ -266,6 +336,52 @@ https://svelte.dev/docs/typescript#enhancing-built-in-dom-types
 					--dark-dialog-color,
 					var(--dialog-color, var(--dark-color, var(--color, inherit)))
 				);
+			}
+		}
+
+		@keyframes dialog-scale-down {
+			to {
+				transform: scale(0.75);
+			}
+		}
+		@keyframes dialog-slide-out-up {
+			to {
+				transform: translateY(-100%);
+			}
+		}
+		@keyframes dialog-slide-out-down {
+			to {
+				transform: translateY(100%);
+			}
+		}
+		@keyframes dialog-slide-out-right {
+			to {
+				transform: translateX(100%);
+			}
+		}
+		@keyframes dialog-slide-out-left {
+			to {
+				transform: translateX(-100%);
+			}
+		}
+		@keyframes dialog-slide-in-up {
+			from {
+				transform: translateY(100%);
+			}
+		}
+		@keyframes dialog-slide-in-down {
+			from {
+				transform: translateY(-100%);
+			}
+		}
+		@keyframes dialog-slide-in-right {
+			from {
+				transform: translateX(-100%);
+			}
+		}
+		@keyframes dialog-slide-in-left {
+			from {
+				transform: translateX(100%);
 			}
 		}
 
